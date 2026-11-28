@@ -24,8 +24,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Stencil+Display:wght@800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="images/hero-cascata.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.v13.css">
-  <script src="script.v13.js" defer></script>
+  <link rel="stylesheet" href="styles.v13.css?v=16">
+  <script src="script.v13.js?v=16" defer></script>
+  <script type="module" src="motion.v15.js?v=3"></script>
 
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
@@ -66,11 +67,11 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-        <a href="#mesas">Mesas e preços</a>
-        <a href="#prancha">Calcular prancha</a>
+        <a href="#mesas">Mesas</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#prancha">Calculadora</a>
         <a href="#como-comprar">Como comprar</a>
-        <a href="#comercio">Para comércio</a>
-        <a href="#clientes">Clientes</a>
+        <a href="#comercio">Comércio</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
 
@@ -183,6 +184,77 @@
       </div>
     </section>
 
+    <!-- CATÁLOGO -->
+    <section class="section catalogo" id="catalogo" aria-labelledby="catalogo-h">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="catalogo-h">Catálogo de peças</h2>
+            <p>Fotos e vídeos feitos no nosso galpão. Deixe passar sozinho ou arraste para o lado.</p>
+          </div>
+          <div class="cat-controls">
+            <button class="cat-btn" type="button" data-cat="prev" aria-label="Peça anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="cat-btn" type="button" data-cat="pause" aria-label="Pausar o catálogo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            <button class="cat-btn" type="button" data-cat="next" aria-label="Próxima peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="cat-track" tabindex="0" role="region" aria-label="Catálogo de peças, role para o lado">
+          <figure class="cat-slide">
+            <video src="images/catalogo-cascata-detalhe.mp4" poster="images/catalogo-cascata-detalhe.jpg" muted loop playsinline preload="none" aria-label="Vídeo: A câmera passa rente à borda de uma mesa cascata de pequiá"></video><span class="cat-tag">Vídeo</span>
+            <figcaption><strong>Mesa cascata</strong><span>Pequiá, a partir de R$ 7.500</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/cascata-galpao.webp" alt="Mesa cascata de pequiá inteira no galpão, com a borda dobrada até o chão" loading="lazy">
+            <figcaption><strong>Mesa cascata</strong><span>De 2,5 a 3,5 m, só a mesa</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/pranchas-galpao.webp" alt="Duas mesas prancha de madeira clara com pés de aço no galpão" loading="lazy">
+            <figcaption><strong>Mesa prancha única</strong><span>R$ 1.200 o metro</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <video src="images/catalogo-dobravel-claro.mp4" poster="images/catalogo-dobravel-claro.jpg" muted loop playsinline preload="none" aria-label="Vídeo: Conjunto dobrável de madeira clara no galpão"></video><span class="cat-tag">Vídeo</span>
+            <figcaption><strong>Conjunto dobrável</strong><span>Pronta entrega, a partir de R$ 520</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/prancha-escura-vertical.webp" alt="Mesa prancha de madeira escura com borda natural e pés de aço preto" loading="lazy">
+            <figcaption><strong>Mesa prancha escura</strong><span>Borda natural e pés de aço</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <video src="images/catalogo-dobraveis-escuros.mp4" poster="images/catalogo-dobraveis-escuros.jpg" muted loop playsinline preload="none" aria-label="Vídeo: Conjuntos dobráveis escuros prontos no galpão"></video><span class="cat-tag">Vídeo</span>
+            <figcaption><strong>Dobrável para comércio</strong><span>R$ 500 a partir de 5 conjuntos</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/detalhe-veio.webp" alt="Os anéis e as rachaduras naturais na ponta de uma prancha de pequiá" loading="lazy">
+            <figcaption><strong>Pequiá</strong><span>Anéis e borda da própria árvore</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/cliente_piscina.webp" alt="Mesa prancha com cadeiras numa área de lazer com piscina" loading="lazy">
+            <figcaption><strong>Mesa prancha entregue</strong><span>Área de lazer de cliente</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <video src="images/catalogo-ripas.mp4" poster="images/catalogo-ripas.jpg" muted loop playsinline preload="none" aria-label="Vídeo: Tampo de ripas de madeira envernizada de perto"></video><span class="cat-tag">Vídeo</span>
+            <figcaption><strong>Tampo de ripas</strong><span>Parajú ou ipê envernizado</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/dobravel-escuro.webp" alt="Conjunto dobrável de mesa e cadeira em madeira escura" loading="lazy">
+            <figcaption><strong>Conjunto dobrável escuro</strong><span>Mesa e cadeiras em ipê</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/mesa_rustica.webp" alt="Mesa de prancha com borda natural encostada numa parede de pedra" loading="lazy">
+            <figcaption><strong>Prancha com borda natural</strong><span>Feita sob medida</span></figcaption>
+          </figure>
+          <figure class="cat-slide">
+            <img src="images/dobravel-claro-2.webp" alt="Mesa dobrável de madeira clara com cadeira ao lado" loading="lazy">
+            <figcaption><strong>Conjunto dobrável claro</strong><span>Pronta entrega</span></figcaption>
+          </figure>
+      </div>
+      <div class="wrap">
+        <div class="cat-progress" aria-hidden="true"><span></span></div>
+        <p class="cat-more"><a href="https://www.instagram.com/arteem_madeira/" target="_blank" rel="noopener">Ver mais peças no Instagram @arteem_madeira</a></p>
+      </div>
+    </section>
+
     <!-- CALCULADORA DA PRANCHA -->
     <section class="section prancha" id="prancha">
       <div class="wrap prancha-grid">
@@ -215,7 +287,7 @@
     <!-- GALPÃO -->
     <section class="galpao">
       <div class="galpao-photo">
-        <video src="images/video-cascata.mp4" poster="images/video-cascata-poster.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo: a câmera passa rente à borda de uma mesa cascata de pequiá no galpão" data-autoplay></video>
+        <video src="images/video-cascata.mp4" poster="images/video-cascata-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: a câmera passa rente à borda de uma mesa cascata de pequiá no galpão" data-autoplay></video>
         <button class="video-toggle" type="button" aria-pressed="false">Pausar vídeo</button>
       </div>
       <div class="galpao-copy">
@@ -320,13 +392,6 @@
           </figure>
         </div>
 
-        <div class="gallery">
-          <img src="images/mesa_rustica.webp" alt="Mesa de prancha com borda natural encostada numa parede de pedra" width="800" height="533" loading="lazy">
-          <img src="images/detalhe-ripas.webp" alt="Tampo de ripas de madeira envernizada de perto" width="1200" height="2133" loading="lazy">
-          <img src="images/pranchas-galpao.webp" alt="Duas mesas prancha de madeira clara com pés de aço no galpão" width="2000" height="1333" loading="lazy">
-          <img src="images/dobravel-escuro.webp" alt="Conjunto dobrável de mesa e cadeira em madeira escura" width="1200" height="1600" loading="lazy">
-        </div>
-        <p class="gallery-more"><a href="https://www.instagram.com/arteem_madeira/" target="_blank" rel="noopener">Ver mais mesas no Instagram @arteem_madeira</a></p>
       </div>
     </section>
 
