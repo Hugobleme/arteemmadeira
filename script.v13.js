@@ -71,67 +71,100 @@
     vbtn.addEventListener('click', () => { if (video.paused) { video.play(); setBtn(true); } else { video.pause(); setBtn(false); } });
   }
 
-  // Catálogo: passa sozinho a cada 3,5 s, para quando a pessoa passa o mouse, toca, foca ou pausa
+  // Catálogo: anda sozinho devagar e sem parar; a pessoa arrasta com o dedo (rolagem nativa)
+  // ou com o mouse (arrasto com inércia). Para enquanto o mouse está em cima, durante o toque e fora da tela.
   const track = document.querySelector('.cat-track');
   if (track) {
-    const slides = [...track.querySelectorAll('.cat-slide')];
-    const bar = document.querySelector('.cat-progress span');
-    const pauseBtn = document.querySelector('[data-cat="pause"]');
-    const DELAY = 3500;
-    let userPaused = false, hovering = false, visible = false, timer = null;
+    const originals = [...track.children];
+    // uma cópia das peças no fim faz o catálogo dar a volta sem salto
+    originals.forEach((el) => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('img, video').forEach((m) => m.removeAttribute('aria-label'));
+      track.appendChild(c);
+    });
+    const loopW = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+    const SPEED = 40; // px por segundo
+    let paused = false, visible = false, touching = false, dragging = false, moved = false;
+    let pos = 0, last = 0, vel = 0, startX = 0, startPos = 0, lastX = 0, lastT = 0, resumeAt = 0;
 
-    const current = () => {
-      const left = track.scrollLeft;
-      let best = 0;
-      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - slides[0].offsetLeft - left) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - left)) best = i; });
-      return best;
+    const wrap = () => {
+      const w = loopW();
+      if (pos >= w) pos -= w;
+      if (pos < 0) pos += w;
     };
-    const go = (i) => {
-      const n = (i + slides.length) % slides.length;
-      track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    const frame = (now) => {
+      const dt = Math.min(0.25, (now - (last || now)) / 1000); // keeps the speed when frames drop
+      last = now;
+      if (!dragging && !touching && visible) {
+        if (Math.abs(vel) > 5) {            // inércia depois de soltar o mouse
+          pos -= vel * dt;
+          vel *= Math.pow(0.04, dt);
+          wrap(); track.scrollLeft = pos;
+        } else if (!paused && now > resumeAt) {
+          pos += SPEED * dt;
+          wrap(); track.scrollLeft = pos;
+        } else {
+          // parado: a rolagem da pessoa (trackpad, roda) manda; só damos a volta nas pontas
+          pos = track.scrollLeft;
+          const w = loopW();
+          if (pos >= w || pos <= 0) { wrap(); track.scrollLeft = pos; }
+        }
+      } else if (touching) {
+        pos = track.scrollLeft;
+      }
+      requestAnimationFrame(frame);
     };
-    const next = () => {
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      go(atEnd ? 0 : current() + 1);
-    };
-    const runBar = () => {
-      if (!bar) return;
-      bar.style.transition = 'none'; bar.style.width = '0';
-      void bar.offsetWidth;
-      if (!userPaused && !hovering && visible) { bar.style.transition = `width ${DELAY}ms linear`; bar.style.width = '100%'; }
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      runBar();
-      if (!userPaused && !hovering && visible) timer = setTimeout(() => { next(); schedule(); }, DELAY);
-    };
-    const setPaused = (p) => {
-      userPaused = p;
-      pauseBtn?.setAttribute('aria-pressed', String(p));
-      pauseBtn?.setAttribute('aria-label', p ? 'Continuar o catálogo' : 'Pausar o catálogo');
-      if (pauseBtn) pauseBtn.innerHTML = p
-        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-      schedule();
-    };
+    requestAnimationFrame(frame);
 
-    document.querySelector('[data-cat="next"]')?.addEventListener('click', () => { next(); schedule(); });
-    document.querySelector('[data-cat="prev"]')?.addEventListener('click', () => { go(current() - 1); schedule(); });
-    pauseBtn?.addEventListener('click', () => setPaused(!userPaused));
-    track.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
-    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
-    track.addEventListener('touchstart', () => { hovering = true; schedule(); }, { passive: true });
-    track.addEventListener('touchend', () => { setTimeout(() => { hovering = false; schedule(); }, 2500); }, { passive: true });
-    track.addEventListener('focusin', () => { hovering = true; schedule(); });
-    track.addEventListener('focusout', () => { hovering = false; schedule(); });
+    // mouse: arrastar com inércia
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dragging = true; moved = false; vel = 0;
+      startX = lastX = e.clientX; startPos = pos = track.scrollLeft; lastT = performance.now();
+      try { track.setPointerCapture(e.pointerId); } catch {}
+      track.classList.add('is-dragging');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      pos = startPos - dx; wrap(); track.scrollLeft = pos;
+      vel = (e.clientX - lastX) / Math.max(1, now - lastT) * 1000;
+      lastX = e.clientX; lastT = now;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false; track.classList.remove('is-dragging');
+      resumeAt = performance.now() + 1500;
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    track.addEventListener('mouseenter', () => { paused = true; });
+    track.addEventListener('mouseleave', () => { paused = false; endDrag(); });
 
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(track);
+    // dedo e trackpad: a rolagem nativa manda; o automático espera e continua de onde a pessoa parou
+    track.addEventListener('touchstart', () => { touching = true; vel = 0; }, { passive: true });
+    track.addEventListener('touchend', () => { touching = false; pos = track.scrollLeft; resumeAt = performance.now() + 2500; }, { passive: true });
+    track.addEventListener('wheel', () => { vel = 0; resumeAt = performance.now() + 2500; }, { passive: true });
+    track.addEventListener('scroll', () => { if (touching) pos = track.scrollLeft; }, { passive: true });
+    track.addEventListener('focusin', () => { paused = true; });
+    track.addEventListener('focusout', () => { paused = false; });
+    track.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      vel = e.key === 'ArrowRight' ? -900 : 900;
+    });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 }).observe(track);
 
     // vídeos do catálogo tocam só quando estão na tela
     const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
       const v = e.target;
       if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-    }), { threshold: 0.5 });
+    }), { threshold: 0.4 });
     track.querySelectorAll('video').forEach((v) => vio.observe(v));
   }
 

@@ -313,7 +313,7 @@ ul, ol { margin: 0; padding: 0; }
     display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
     width: 44px; height: 44px; margin-left: .4rem; background: none; border: 0; cursor: pointer; padding: 10px;
   }
-  .menu-toggle span { display: block; height: 2px; background: var(--card); border-radius: 2px; transition: transform .2s ease; }
+  .menu-toggle span { display: block; height: 2px; background: var(--giz); border-radius: 2px; transition: transform .2s ease; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
   .header-cta { margin-left: auto; }
@@ -384,32 +384,25 @@ body { background: radial-gradient(1200px 600px at 85% -10%, rgba(216, 135, 58, 
 .final h2, .final p { color: #1A0D05; }
 .site-footer { background: var(--mata-deep); border-top: 1px solid var(--line); }
 
-/* ---------- Catálogo: fotos e vídeos passando ---------- */
+/* ---------- Catálogo: fotos e vídeos passando, arrastar livre ---------- */
 .catalogo { overflow: hidden; }
-.catalogo .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; max-width: none; }
-.catalogo .section-head > div { max-width: 640px; }
-.cat-controls { display: flex; gap: .6rem; }
-.cat-btn {
-  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  background: transparent; color: var(--ink); border: 1px solid rgba(242, 179, 107, .45); transition: background-color .2s ease, box-shadow .2s ease;
-}
-.cat-btn:hover { background: rgba(242, 179, 107, .12); box-shadow: var(--glow); }
-.cat-btn svg { width: 20px; height: 20px; }
 .cat-track {
-  display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: .4rem max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 1.4rem;
-  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
-  scrollbar-width: none; overscroll-behavior-x: contain;
+  display: flex; gap: 1.1rem; overflow-x: auto; overflow-y: hidden;
+  padding: .4rem 0 1.4rem; scrollbar-width: none; overscroll-behavior-x: contain;
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y;
 }
 .cat-track::-webkit-scrollbar { display: none; }
+.cat-track.is-dragging { cursor: grabbing; }
+.cat-track.is-dragging .cat-slide { pointer-events: none; }
+/* every piece the same height; the width follows its own photo (4:5 tall, 3:2 or 4:3 wide), so nothing is cut */
 .cat-slide {
-  position: relative; flex: 0 0 clamp(250px, 27vw, 360px); aspect-ratio: 4 / 5; margin: 0; scroll-snap-align: start;
+  position: relative; flex: 0 0 auto; height: clamp(320px, 34vw, 460px); aspect-ratio: var(--r, .8); margin: 0;
   border-radius: 18px; overflow: hidden; background: var(--mata-2); border: 1px solid var(--line);
   transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease, border-color .45s ease;
 }
-.cat-slide img, .cat-slide video { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.cat-slide img, .cat-slide video { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1); -webkit-user-drag: none; }
 .cat-slide:hover { transform: translateY(-6px); border-color: rgba(242, 179, 107, .55); box-shadow: 0 30px 70px -30px rgba(216, 135, 58, .7); }
-.cat-slide:hover img, .cat-slide:hover video { transform: scale(1.06); }
+.cat-slide:hover img, .cat-slide:hover video { transform: scale(1.04); }
 .cat-slide figcaption {
   position: absolute; left: 12px; right: 12px; bottom: 12px; padding: .8rem 1rem; border-radius: 12px;
   background: rgba(16, 9, 4, .74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(242, 179, 107, .22);
@@ -417,11 +410,9 @@ body { background: radial-gradient(1200px 600px at 85% -10%, rgba(216, 135, 58, 
 .cat-slide figcaption strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.05; color: var(--ink); }
 .cat-slide figcaption span { display: block; margin-top: .2rem; font-size: .95rem; color: var(--pequia-light); }
 .cat-tag { position: absolute; top: 12px; left: 12px; padding: .3rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--madeira); color: #1A0D05; }
-.cat-progress { height: 3px; margin-top: .4rem; background: rgba(242, 179, 107, .15); border-radius: 3px; overflow: hidden; }
-.cat-progress span { display: block; height: 100%; width: 0; background: var(--madeira); }
 .cat-more { margin-top: 1.4rem; }
 .cat-more a { font-weight: 700; color: var(--pequia-light); text-underline-offset: 4px; }
-@media (max-width: 560px) { .cat-slide { flex-basis: 78vw; } .cat-controls { display: none; } }
+@media (max-width: 560px) { .cat-slide { height: min(110vw, 440px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .cat-slide, .cat-slide img, .cat-slide video, .mesa, .mesa-photo img { transition: none; }
