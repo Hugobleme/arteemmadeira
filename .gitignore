@@ -3,3 +3,6 @@ Thumbs.db
 *.log
 .system_generated/
 scratch/
+
+.taste-skill/chrome-*/
+.impeccable/

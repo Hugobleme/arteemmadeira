@@ -1,0 +1,777 @@
+{
+ "start": "2026-11-28T03:12:00.793Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 3,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-28T03:21:44.830Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 27,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T03:25:46.094Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-28T03:28:26.649Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 10,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "place",
+  "category": "mesas de madeira maciça sob medida",
+  "primary": "Pedir orçamento no WhatsApp",
+  "rounds": 3,
+  "start": "2026-11-28T03:12:00.793Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "5631aa36109ad600:872cd899",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "5631aa36109ad600",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "flush",
+    "where": "div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img \"img: Mesa cascata de pequiá inteira no g\"",
+    "msg": "section#mesas and section#prancha run together: -258px between their content, on one ground",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img \"img: Mesa cascata de pequiá inteira no g\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "section#prancha > div.wrap.grid > a.pl-photo.pl-photo--link > img \"img: Mesa prancha de madeira escura com \"",
+    "msg": "runs 450px past the bottom edge of the panel it sits on (div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "section#prancha > div.wrap.grid > a.pl-photo.pl-photo--link > img \"img: Mesa prancha de madeira escura com \""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "h2#prancha-h \"Preço da mesa prancha\"",
+    "msg": "lies over the text \"Cartão\" (li:nth-of-type(3) > span.rows__name) (and 1 more like it: \"Arraste a trena até o co\")",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "h2#prancha-h \"Preço da mesa prancha\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#duvidas \"Prazo, frete e garantia\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#duvidas \"Prazo, frete e garantia\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > h3 \"A escolha da prancha\"",
+    "msg": "\"A escolha da prancha\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Corte e acabamento\", \"Entrega e montagem\", \"Prazo, frete e garantia\", \"Prazo de fabricação\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > h3 \"A escolha da prancha\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#clientes / section#madeiras",
+    "msg": "421px between these sections, +70% against the median 248px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#clientes / section#madeiras"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#duvidas / footer#contato",
+    "msg": "421px between these sections, +70% against the median 248px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#duvidas / footer#contato"
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"Rua Elias Kassab, 62\"",
+    "msg": "a street with its house number: \"Rua Elias Kassab, 62\"; a real door, which the brief does not give (and 1 more like it: div.closing__links > div.grid > div.span-6.stack-4:nth-of-type(1) > address.footer__address)",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"Rua Elias Kassab, 62\""
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "script[type=\"application/ld+json\"] \"Rua Elias Kassab, 62, Califórnia\"",
+    "msg": "a streetAddress with a house number in the JSON-LD: \"Rua Elias Kassab, 62, Califórnia\"; a real door, which the brief does not give",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "script[type=\"application/ld+json\"] \"Rua Elias Kassab, 62, Califórnia\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531988860150?text=Ol%C3%A\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5531988860150?text=Ol%C3%A\"; a visitor can dial it and reach a stranger (and 9 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.link, a#calc-cta, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531988860150?text=Ol%C3%A\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+    "msg": "the section's content does not fit it: its content is 378px taller than the section (scrollHeight 1278, clientHeight 900); its lowest content ends 1278px below its top, past 828px (the section less 72px of bottom padding); 21 parts lie outside the section's box (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+     "section#mesas > div.wrap > div.grid.grid--top > div.span-6.stack-5 \"Mesas Conjunto dobrávelMesa e cadeiras, \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div.wrap > div.grid.grid--top > div.span-6.stack-5 > div:nth-of-type(2) \"Como pagar Dobrável prontopaga quando re\"",
+    "msg": "\"Como pagar Dobrável prontopaga q\" lies outside section 3 (890 to 1181px from its top; the section is 900px tall) (and 1 more like it: \"Como pagar\") (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.span-6.stack-5 > div:nth-of-type(2) \"Como pagar Dobrável prontopaga quando re\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#top",
+    "msg": "the page is 10 screens long (9000px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+    "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#top"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#mesas / section#prancha",
+    "msg": "the content of these two sections overlaps by 258px: 128-480px of air between them (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#mesas / section#prancha"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+    "msg": "the screen at scroll 2700px (stride 3) shows 306px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#mesas \"Mesas e preços de hoje O orçamento final\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "no-visual",
+    "where": "section#visit \"Galpão em Betim\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#mesas \"Mesas e preços de hoje\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Pedir orçamento\"",
+    "msg": "\"Pedir orçamento\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Pedir orçamento no WhatsApp\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.span-6.stack-5 > div.calc > label.tape > span.tape__ticks",
+    "msg": "left edge at 122px, 2px off the page margin at 120px (59 elements, like input#calc-range)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#mesas / section#prancha",
+    "msg": "the sections overlap by 258px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.closing__links > div.grid > div.span-6.stack-4:nth-of-type(1) > img.footer__logo \"logo-arte-em-madeira.png\"",
+    "msg": "16 photographs in more than one look: lightness from 0.30 to 0.82; saturation from 0.15 to 0.47; the odd one out is logo-arte-em-madeira.png",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Comércio\"",
+    "msg": "\"Comércio\" opens a section headed \"Mesas para bar e restaurante\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Dúvidas\"",
+    "msg": "\"Dúvidas\" opens a section headed \"Prazo, frete e garantia\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "unit-break",
+    "where": "section#prancha > div.wrap.grid > div.span-6.stack-5 > p.t-lead.measure \"Arraste a trena até o comprimento que ca\"",
+    "msg": "\"2,2 m\" breaks across two lines: the number ends one line and its unit starts the next",
+    "fix": "keep a number with its unit: a no-break space (&nbsp;) between them",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#mesas \"Mesas e preços de hoje\"",
+    "msg": "49% of the section is empty: 352px of empty rows between its content, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Pular para o conteúdo\"",
+    "msg": "the first Tab stop is \"Pular para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"pedir orçamento\"",
+    "msg": "\"pedir orçamento\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#duvidas \"Prazo, frete e garantia Outra pergunta? \"",
+    "msg": "the content fills 53.2% of the section's height (479 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#clientes \"Mesas de clientes em Betim Clientes de B\"",
+    "msg": "the content fills 53.2% of the section's height (479 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "a#calc-cta \"Pedir esta medida\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"Pedir esta medida\" is 192px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#processo \"Como a mesa é feita\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--place / section#visit",
+    "msg": "121px between these sections, -42% against the median 209px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "main#top > section.hero.hero--place > img.hero__bg \"hero-cascata.webp\"",
+    "msg": "6 photographs are 3x or more wider than drawn on the phone, with no srcset: hero-cascata.webp is 2400px (414 KB) for a 390px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [
+   "check.mjs could not run (exit 2: no Chrome found (set CHROME_PATH))"
+  ],
+  "seconds": {
+   "consistency": 131,
+   "layout": 0
+  }
+ },
+ "open": [
+  {
+   "check": "flush",
+   "where": "div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img \"img: Mesa cascata de pequiá inteira no g\"",
+   "msg": "section#mesas and section#prancha run together: -258px between their content, on one ground",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img \"img: Mesa cascata de pequiá inteira no g\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "section#prancha > div.wrap.grid > a.pl-photo.pl-photo--link > img \"img: Mesa prancha de madeira escura com \"",
+   "msg": "runs 450px past the bottom edge of the panel it sits on (div.wrap > div.grid.grid--top > a.pl-photo.pl-photo--link > img)",
+   "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "section#prancha > div.wrap.grid > a.pl-photo.pl-photo--link > img \"img: Mesa prancha de madeira escura com \""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "h2#prancha-h \"Preço da mesa prancha\"",
+   "msg": "lies over the text \"Cartão\" (li:nth-of-type(3) > span.rows__name) (and 1 more like it: \"Arraste a trena até o co\")",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "h2#prancha-h \"Preço da mesa prancha\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > h3 \"A escolha da prancha\"",
+   "msg": "\"A escolha da prancha\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Corte e acabamento\", \"Entrega e montagem\", \"Prazo, frete e garantia\", \"Prazo de fabricação\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > h3 \"A escolha da prancha\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#clientes / section#madeiras",
+   "msg": "421px between these sections, +70% against the median 248px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#clientes / section#madeiras"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#duvidas / footer#contato",
+   "msg": "421px between these sections, +70% against the median 248px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#duvidas / footer#contato"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+   "msg": "the section's content does not fit it: its content is 378px taller than the section (scrollHeight 1278, clientHeight 900); its lowest content ends 1278px below its top, past 828px (the section less 72px of bottom padding); 21 parts lie outside the section's box (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+    "section#mesas > div.wrap > div.grid.grid--top > div.span-6.stack-5 \"Mesas Conjunto dobrávelMesa e cadeiras, \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div.wrap > div.grid.grid--top > div.span-6.stack-5 > div:nth-of-type(2) \"Como pagar Dobrável prontopaga quando re\"",
+   "msg": "\"Como pagar Dobrável prontopaga q\" lies outside section 3 (890 to 1181px from its top; the section is 900px tall) (and 1 more like it: \"Como pagar\") (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.span-6.stack-5 > div:nth-of-type(2) \"Como pagar Dobrável prontopaga quando re\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#mesas / section#prancha",
+   "msg": "the content of these two sections overlaps by 258px: 128-480px of air between them (SR-3)",
+   "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#mesas / section#prancha"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#mesas \"Mesas e preços de hoje O orçamento final\"",
+   "msg": "the screen at scroll 2700px (stride 3) shows 306px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#mesas \"Mesas e preços de hoje O orçamento final\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "section#duvidas \"Prazo, frete e garantia\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#duvidas \"Prazo, frete e garantia\""
+   ],
+   "reason": "Client asked to keep the FAQ; answers are text by nature and every other section carries the client's photographs"
+  },
+  {
+   "check": "street-number",
+   "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"Rua Elias Kassab, 62\"",
+   "msg": "a street with its house number: \"Rua Elias Kassab, 62\"; a real door, which the brief does not give (and 1 more like it: div.closing__links > div.grid > div.span-6.stack-4:nth-of-type(1) > address.footer__address)",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"Rua Elias Kassab, 62\""
+   ],
+   "reason": "Real business: customers visit the workshop at Rua Elias Kassab, 62 to choose their plank"
+  },
+  {
+   "check": "street-number",
+   "where": "script[type=\"application/ld+json\"] \"Rua Elias Kassab, 62, Califórnia\"",
+   "msg": "a streetAddress with a house number in the JSON-LD: \"Rua Elias Kassab, 62, Califórnia\"; a real door, which the brief does not give",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "script[type=\"application/ld+json\"] \"Rua Elias Kassab, 62, Califórnia\""
+   ],
+   "reason": "Real business: Google needs the full street address in the FurnitureStore data"
+  },
+  {
+   "check": "phone-number",
+   "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531988860150?text=Ol%C3%A\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5531988860150?text=Ol%C3%A\"; a visitor can dial it and reach a stranger (and 9 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.link, a#calc-cta, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531988860150?text=Ol%C3%A\""
+   ],
+   "reason": "Real business: the client's own WhatsApp (31) 98886-0150 is the main sales channel and must be dialable"
+  },
+  {
+   "check": "section-height",
+   "where": "main#top",
+   "msg": "the page is 10 screens long (9000px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+   "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#top"
+   ],
+   "reason": "Client asked to keep prices, plank calculator, process, commerce, clients, woods and FAQ; longer than a cafe page by brief"
+  }
+ ],
+ "warnCount": 21,
+ "at": "2026-11-28T03:28:26.649Z",
+ "openTold": true
+}

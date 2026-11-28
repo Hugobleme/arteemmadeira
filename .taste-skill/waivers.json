@@ -1,0 +1,7 @@
+[
+  {"check": "phone-number", "target": "header.nav.nav--split", "reason": "Real business: the client's own WhatsApp (31) 98886-0150 is the main sales channel and must be dialable"},
+  {"check": "street-number", "target": "address.visit__address", "reason": "Real business: customers visit the workshop at Rua Elias Kassab, 62 to choose their plank"},
+  {"check": "street-number", "target": "script[type=\"application/ld+json\"]", "reason": "Real business: Google needs the full street address in the FurnitureStore data"},
+  {"check": "section-height", "target": "main#top", "reason": "Client asked to keep prices, plank calculator, process, commerce, clients, woods and FAQ; longer than a cafe page by brief"},
+  {"check": "no-visual", "target": "section#duvidas", "reason": "Client asked to keep the FAQ; answers are text by nature and every other section carries the client's photographs"}
+]
