@@ -6,3 +6,6 @@ scratch/
 
 .taste-skill/chrome-*/
 .impeccable/
+.taste-skill/*
+!.taste-skill/waivers.json
+!.taste-skill/history.json
