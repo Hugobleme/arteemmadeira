@@ -13,8 +13,8 @@
   --ink: #2B1A10;
   --ink-soft: #5C4636;
   --line: rgba(74, 36, 18, 0.16);
-  --wa: #1FAF57;
-  --wa-dark: #178A44;
+  --wa: #15803D;
+  --wa-dark: #116B33;
 
   --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
   --stencil: 'Big Shoulders Stencil Display', 'Big Shoulders Display', Impact, sans-serif;
@@ -231,7 +231,7 @@ ul, ol { margin: 0; padding: 0; }
 .terms dd { margin: .2rem 0 0; color: var(--ink-soft); }
 
 /* ---------- Comércio ---------- */
-.comercio { position: relative; color: var(--giz); padding-block: var(--section); overflow: hidden; }
+.comercio { position: relative; background: var(--mata-deep); color: var(--giz); padding-block: var(--section); overflow: hidden; }
 .comercio-bg { position: absolute; inset: 0; }
 .comercio-bg img { width: 100%; height: 100%; object-fit: cover; }
 .comercio-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 36, 27, .96) 0%, rgba(16, 36, 27, .86) 55%, rgba(16, 36, 27, .45) 100%); }
