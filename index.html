@@ -24,9 +24,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Stencil+Display:wght@800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="images/hero-cascata.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.v13.css?v=19">
-  <script src="script.v13.js?v=19" defer></script>
+  <link rel="stylesheet" href="styles.v13.css?v=20">
+  <script src="script.v13.js?v=20" defer></script>
   <script type="module" src="motion.v15.js?v=3"></script>
+
+  <!-- Pixel da Meta: mede visitas (PageView) e cliques no WhatsApp (Contact). Só carrega com o ID preenchido. -->
+  <script>
+    window.META_PIXEL_ID = '2292550984925980';
+    if (window.META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', window.META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+  </script>
 
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
@@ -135,7 +145,7 @@
             <div class="mesa-body">
               <h3>Conjunto dobrável</h3>
               <p class="mesa-specs">Mesa e cadeiras em 70x70, 70x90 ou 70x120 cm. Parajú ou ipê.</p>
-              <p class="price">R$&nbsp;520 <span class="price-from">a R$ 900</span></p>
+              <p class="price">R$&nbsp;520 <span class="price-from">a R$&nbsp;900</span></p>
               <ul class="mesa-perks">
                 <li>Pronta entrega</li>
                 <li>Você paga quando recebe, sem sinal</li>
@@ -154,7 +164,7 @@
               <p class="mesa-specs">Uma prancha inteira, de 2 a 3,5 m. Pequiá ou garapa.</p>
               <p class="price">R$&nbsp;1.200 <span class="price-from">o metro</span></p>
               <ul class="mesa-perks">
-                <li>2 m saem por R$ 2.400</li>
+                <li>2 m saem por R$&nbsp;2.400</li>
                 <li>Frete incluso na Grande BH a partir de 3 m</li>
                 <li>Pronta entrega, ou sob medida em 10 a 15 dias</li>
               </ul>
@@ -195,7 +205,7 @@
       <div class="cat-track" tabindex="0" role="region" aria-label="Catálogo de peças. Arraste para o lado; passa sozinho e para quando você toca ou passa o mouse.">
           <figure class="cat-slide" style="--r: .8">
             <video src="images/catalogo-cascata-inteira.mp4" poster="images/catalogo-cascata-inteira.jpg" muted loop playsinline preload="none" aria-label="Vídeo: A câmera passa ao lado de uma mesa cascata de pequiá inteira no galpão"></video><span class="cat-tag">Vídeo</span>
-            <figcaption><strong>Mesa cascata</strong><span>Pequiá, a partir de R$ 7.500</span></figcaption>
+            <figcaption><strong>Mesa cascata</strong><span>Pequiá, a partir de R$&nbsp;7.500</span></figcaption>
           </figure>
           <figure class="cat-slide" style="--r: .8">
             <img src="images/cascata-galpao.webp" alt="Mesa cascata de pequiá inteira no galpão, com a borda dobrada até o chão" loading="lazy" draggable="false">
@@ -203,11 +213,11 @@
           </figure>
           <figure class="cat-slide" style="--r: 1.5">
             <img src="images/pranchas-galpao.webp" alt="Duas mesas prancha de madeira clara com pés de aço no galpão" loading="lazy" draggable="false">
-            <figcaption><strong>Mesa prancha única</strong><span>R$ 1.200 o metro</span></figcaption>
+            <figcaption><strong>Mesa prancha única</strong><span>R$&nbsp;1.200 o metro</span></figcaption>
           </figure>
           <figure class="cat-slide" style="--r: .8">
             <video src="images/catalogo-dobravel-ripas.mp4" poster="images/catalogo-dobravel-ripas.jpg" muted loop playsinline preload="none" aria-label="Vídeo: A câmera passa em volta de uma mesa dobrável de ripas no galpão"></video><span class="cat-tag">Vídeo</span>
-            <figcaption><strong>Conjunto dobrável</strong><span>Pronta entrega, a partir de R$ 520</span></figcaption>
+            <figcaption><strong>Conjunto dobrável</strong><span>Pronta entrega, a partir de R$&nbsp;520</span></figcaption>
           </figure>
           <figure class="cat-slide" style="--r: .8">
             <img src="images/prancha-escura-vertical.webp" alt="Mesa prancha de madeira escura com borda natural e pés de aço preto" loading="lazy" draggable="false">
@@ -215,7 +225,7 @@
           </figure>
           <figure class="cat-slide" style="--r: .8">
             <video src="images/catalogo-dobraveis-escuros.mp4" poster="images/catalogo-dobraveis-escuros.jpg" muted loop playsinline preload="none" aria-label="Vídeo: Conjuntos dobráveis escuros prontos no galpão"></video><span class="cat-tag">Vídeo</span>
-            <figcaption><strong>Dobrável para comércio</strong><span>R$ 500 a partir de 5 conjuntos</span></figcaption>
+            <figcaption><strong>Dobrável para comércio</strong><span>R$&nbsp;500 a partir de 5 conjuntos</span></figcaption>
           </figure>
           <figure class="cat-slide" style="--r: .8">
             <img src="images/detalhe-veio.webp" alt="Os anéis e as rachaduras naturais na ponta de uma prancha de pequiá" loading="lazy" draggable="false">
@@ -252,15 +262,15 @@
       <div class="wrap prancha-grid">
         <div class="prancha-copy">
           <h2>Quanto fica a sua mesa prancha?</h2>
-          <p>Arraste a trena até o comprimento que cabe na sua sala. Cada metro custa R$ 1.200.</p>
+          <p>Arraste a trena até o comprimento que cabe na sua sala. Cada metro custa R$&nbsp;1.200.</p>
           <p class="prancha-tip">Conta rápida: 60 cm por pessoa sentada. Para 8 pessoas, 2,2 m resolvem.</p>
         </div>
 
         <div class="calc" aria-live="polite">
           <div class="calc-readout">
             <p class="calc-length"><output id="calc-m">2,50</output> m</p>
-            <p class="calc-price" id="calc-price">R$ 3.000</p>
-            <p class="calc-extra" id="calc-extra">No Pix R$ 2.850, ou em até 12x no cartão</p>
+            <p class="calc-price" id="calc-price">R$&nbsp;3.000</p>
+            <p class="calc-extra" id="calc-extra">No Pix R$&nbsp;2.850, ou em até 12x no cartão</p>
           </div>
 
           <label class="tape" for="calc-range">
@@ -270,7 +280,7 @@
             <span class="tape-labels" aria-hidden="true"><span>2,0 m</span><span>2,5 m</span><span>3,0 m</span><span>3,5 m</span></span>
           </label>
 
-          <p class="calc-frete" id="calc-frete">Frete de R$ 300 na Grande BH. A partir de 3 m, o frete é por nossa conta.</p>
+          <p class="calc-frete" id="calc-frete">Frete de R$&nbsp;300 na Grande BH. A partir de 3 m, o frete é por nossa conta.</p>
           <a class="btn btn-gold calc-cta" id="calc-cta" href="https://wa.me/5531988860150" target="_blank" rel="noopener">Pedir esta medida no WhatsApp</a>
         </div>
       </div>
@@ -417,7 +427,7 @@
           </details>
           <details>
             <summary>Quanto custa o frete?</summary>
-            <p>Na Grande BH a entrega com montagem custa em torno de R$ 300. Na mesa cascata e na mesa prancha a partir de 3 m, o frete é por nossa conta. Para outros estados, enviamos por transportadora especializada em móveis, com seguro.</p>
+            <p>Na Grande BH a entrega com montagem custa em torno de R$&nbsp;300. Na mesa cascata e na mesa prancha a partir de 3 m, o frete é por nossa conta. Para outros estados, enviamos por transportadora especializada em móveis, com seguro.</p>
           </details>
           <details>
             <summary>Por que a mesa sob encomenda tem sinal?</summary>
@@ -463,7 +473,7 @@
         <p>Mesas de madeira maciça sob medida.<br>Escritório: Rua Elias Kassab, 62, Califórnia, Betim, MG<br>Galpão com visita agendada pelo WhatsApp</p>
       </div>
       <ul class="footer-links">
-        <li><a href="https://wa.me/5531988860150" target="_blank" rel="noopener">WhatsApp (31) 98886-0150</a></li>
+        <li><a data-wa="Olá! Vim pelo site e quero um orçamento." href="https://wa.me/5531988860150" target="_blank" rel="noopener">WhatsApp (31) 98886-0150</a></li>
         <li><a href="https://www.instagram.com/arteem_madeira/" target="_blank" rel="noopener">Instagram @arteem_madeira</a></li>
         <li><a href="#mesas">Mesas e preços</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>

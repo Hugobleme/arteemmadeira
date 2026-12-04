@@ -287,8 +287,8 @@ ul, ol { margin: 0; padding: 0; }
 .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
 .footer-brand img:first-child { height: 48px; width: auto; }
 .footer-brand img:last-child { height: 54px; width: auto; }
-.footer-links { list-style: none; display: grid; gap: .45rem; }
-.footer-links a { text-decoration: none; }
+.footer-links { list-style: none; display: grid; gap: .1rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer-links a:hover { color: var(--pequia-light); }
 .footer-legal { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(251, 248, 241, .1); font-size: .85rem; }
 
@@ -353,7 +353,9 @@ ul, ol { margin: 0; padding: 0; }
   .calc-length { grid-row: auto; }
   .calc-price, .calc-extra { text-align: left; }
   .final .btn { width: 100%; }
+  .final .btn-lg { font-size: 1rem; padding-inline: 1.2rem; }
   .wa-float { width: 54px; height: 54px; right: 14px; bottom: 14px; }
+  .site-footer { padding-bottom: 88px; } /* o botão flutuante não cobre o texto final */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -409,6 +411,9 @@ body { background: radial-gradient(1200px 600px at 85% -10%, rgba(216, 135, 58, 
 }
 .cat-slide figcaption strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.05; color: var(--ink); }
 .cat-slide figcaption span { display: block; margin-top: .2rem; font-size: .95rem; color: var(--pequia-light); }
+.cat-wa { display: inline-flex; align-items: center; min-height: 40px; margin-top: .55rem; padding: .3rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 700; color: #fff; background: var(--wa); text-decoration: none; transition: background .2s ease, transform .15s ease; }
+.cat-wa:hover { background: var(--wa-dark); }
+.cat-wa:active { transform: scale(.97); }
 .cat-tag { position: absolute; top: 12px; left: 12px; padding: .3rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--madeira); color: #1A0D05; }
 .cat-more { margin-top: 1.4rem; }
 .cat-more a { font-weight: 700; color: var(--pequia-light); text-underline-offset: 4px; }

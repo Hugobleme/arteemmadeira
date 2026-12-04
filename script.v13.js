@@ -13,6 +13,14 @@
     a.href = waLink(a.dataset.wa);
   });
 
+  // Pixel da Meta: todo clique em link do WhatsApp conta como "Contact", com o nome do botão
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="wa.me"]');
+    if (!a || !window.fbq) return;
+    const nome = a.dataset.pixel || a.textContent.trim() || a.getAttribute('aria-label') || 'WhatsApp';
+    window.fbq('track', 'Contact', { content_name: nome });
+  });
+
   // Menu no celular
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
@@ -76,11 +84,26 @@
   const track = document.querySelector('.cat-track');
   if (track) {
     const originals = [...track.children];
+    // cada peça ganha um botão de WhatsApp com o nome dela na mensagem
+    originals.forEach((el) => {
+      const cap = el.querySelector('figcaption');
+      if (!cap) return;
+      const nome = cap.querySelector('strong')?.textContent.trim() || 'peça';
+      const det = cap.querySelector('span')?.textContent.trim() || '';
+      const a = document.createElement('a');
+      a.className = 'cat-wa';
+      a.href = waLink(`Olá! Vi no catálogo do site: ${nome}${det ? ` (${det})` : ''}. Quero saber mais.`);
+      a.target = '_blank'; a.rel = 'noopener';
+      a.dataset.pixel = `Catálogo: ${nome}`;
+      a.textContent = 'Quero esta peça';
+      cap.appendChild(a);
+    });
     // uma cópia das peças no fim faz o catálogo dar a volta sem salto
     originals.forEach((el) => {
       const c = el.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
       c.querySelectorAll('img, video').forEach((m) => m.removeAttribute('aria-label'));
+      c.querySelectorAll('a').forEach((l) => l.setAttribute('tabindex', '-1'));
       track.appendChild(c);
     });
     const loopW = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
